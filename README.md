@@ -42,6 +42,29 @@ Spire.configure do |config|
 end
 ```
 
+There are also two optional settings:
+
+```ruby
+Spire.configure do |config|
+  # ...
+  config.headers = { 'X-Example' => 'value' } # Extra headers to send with every request
+  config.verify_ssl = true # Verify the server's SSL certificate. Default is false
+end
+```
+
+`verify_ssl` is off by default because Spire servers often use a self-signed certificate. Turn it on if your server has a
+publicly trusted certificate.
+
+For example, if your Spire server is behind Cloudflare Access, send its service token with every request:
+
+```ruby
+config.headers = {
+  'CF-Access-Client-Id' => 'xxxxxxxx.access',
+  'CF-Access-Client-Secret' => 'xxxxxxxx'
+}
+config.verify_ssl = true
+```
+
 ### Items
 
 Below are a few usage examples. For other uses, please refer to `lib/item.rb`.

@@ -30,7 +30,7 @@ module Spire
       def authorize(request)
         request.user = @username
         request.password = @password
-        Request.new request.verb, request.uri, request.headers, request.body, request.user, request.password
+        Request.new request.verb, request.uri, request.headers, request.body, request.user, request.password, request.verify_ssl
       end
     end
   end

@@ -13,6 +13,8 @@ require 'active_support'
 #   config.password = SPIRE_PASSWORD
 #   config.host = SPIRE_HOST # Example: www.example.com
 #   config.port = SPIRE_PORT # Default is 10880
+#   config.headers = { 'X-Example' => 'value' } # Optional, sent with every request
+#   config.verify_ssl = true # Optional, default is false
 # end
 #
 # All the calls this library makes to the Spire API require authentication. Be sure to protect your account credentials.

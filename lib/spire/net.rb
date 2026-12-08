@@ -1,5 +1,5 @@
 module Spire
-  Request = Struct.new "Request", :verb, :uri, :headers, :body, :user, :password
+  Request = Struct.new "Request", :verb, :uri, :headers, :body, :user, :password, :verify_ssl
   Response = Struct.new "Response", :code, :headers, :body
 
   class SInternet
@@ -38,7 +38,7 @@ module Spire
             payload: request.body.to_json,
             user: request.user,
             password: request.password,
-            verify_ssl: false,
+            verify_ssl: request.verify_ssl || false,
             timeout: 10
           )
         end
