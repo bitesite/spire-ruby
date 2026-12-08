@@ -5,7 +5,9 @@ module Spire
       :username,
       :password,
       :host,
-      :port
+      :port,
+      :headers,   # Optional. Extra headers to send with every request
+      :verify_ssl # Optional. Set to true to verify the server's SSL certificate. Off by default
     ]
 
     attr_accessor *CONFIGURABLE_ATTRIBUTES

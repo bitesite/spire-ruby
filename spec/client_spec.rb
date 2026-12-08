@@ -172,6 +172,47 @@ RSpec.describe Spire::Client do
     end
   end
 
+  describe 'optional settings' do
+    let(:content_type) {{"Content-Type"=>"application/json; charset=UTF-8"}}
+    let(:calls) {{
+      get: -> {client.get('/inventory/items/1')},
+      post: -> {client.post('/inventory/items/', {body: true})},
+      put: -> {client.put('/inventory/items/1', {body: true})},
+      delete: -> {client.delete('/inventory/items/1')}
+    }}
+
+    before :each do
+      allow(RestClient::Request).to receive(:execute).and_return(Spire::Response.new(200, {}, "{}"))
+    end
+
+    it 'sends no extra headers and does not verify the SSL certificate by default' do
+      calls.each do |verb, call|
+        call.call
+        expect(RestClient::Request).to have_received(:execute).with(hash_including(method: verb, headers: content_type, verify_ssl: false))
+      end
+    end
+
+    it 'sends the configured headers and verifies the SSL certificate with every type of request' do
+      client.configure do |config|
+        config.headers = {'X-Example'=>'value'}
+        config.verify_ssl = true
+      end
+
+      calls.each do |verb, call|
+        call.call
+        expect(RestClient::Request).to have_received(:execute).with(
+          hash_including(
+            method: verb,
+            headers: content_type.merge('X-Example'=>'value'),
+            verify_ssl: true,
+            user: configuration.username,
+            password: configuration.password
+          )
+        )
+      end
+    end
+  end
+
   describe 'configuration' do
     it 'returns a new configuration instance if one doesn\'t exist' do
       Spire.reset!

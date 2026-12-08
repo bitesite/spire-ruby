@@ -19,6 +19,17 @@ RSpec.describe Spire::SInternet do
       expect(RestClient::Request).to have_received(:execute)
     end
 
+    it 'does not verify the SSL certificate by default' do
+      Spire::SInternet.execute(request)
+      expect(RestClient::Request).to have_received(:execute).with(hash_including(verify_ssl: false))
+    end
+
+    it 'verifies the SSL certificate if the request asks for it' do
+      request.verify_ssl = true
+      Spire::SInternet.execute(request)
+      expect(RestClient::Request).to have_received(:execute).with(hash_including(verify_ssl: true))
+    end
+
     it 'returns a new Spire::Response instance' do
       expect(Spire::SInternet.execute(request).instance_of? Spire::Response).to eq true
     end
